@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Career Maker Service</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#fff;
+      color:#111827;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    /* NAVBAR */
+
+    header{
+      position:sticky;
+      top:0;
+      background:#ffffffee;
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid #e5e7eb;
+      z-index:1000;
+    }
+
+    .navbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 0;
+    }
+
+    .logo h1{
+      color:#2563eb;
+      font-size:28px;
+      font-weight:800;
+    }
+
+    .logo p{
+      font-size:12px;
+      color:#6b7280;
+    }
+
+    nav{
+      display:flex;
+      gap:30px;
+    }
+
+    nav a{
+      color:#111827;
+      font-weight:500;
+    }
+
+    nav a:hover{
+      color:#2563eb;
+    }
+
+    .btn{
+      background:#2563eb;
+      color:white;
+      padding:12px 22px;
+      border-radius:12px;
+      font-weight:600;
+      display:inline-block;
+    }
+
+    .btn:hover{
+      background:#1d4ed8;
+    }
+
+    /* HERO */
+
+    .hero{
+      background:linear-gradient(135deg,#2563eb,#4338ca);
+      color:white;
+      padding:100px 0;
+    }
+
+    .hero-wrapper{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+    }
+
+    .badge{
+      display:inline-block;
+      background:rgba(255,255,255,0.15);
+      padding:10px 18px;
+      border-radius:30px;
+      font-size:14px;
+    }
+
+    .hero h2{
+      font-size:60px;
+      line-height:1.1;
+      margin:25px 0;
+      font-weight:800;
+    }
+
+    .hero h2 span{
+      color:#fde047;
+    }
+
+    .hero p{
+      color:#dbeafe;
+      line-height:1.8;
+      font-size:18px;
+    }
+
+    .hero-buttons{
+      margin-top:35px;
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .yellow-btn{
+      background:#fde047;
+      color:#111827;
+      padding:16px 30px;
+      border-radius:16px;
+      font-weight:700;
+    }
+
+    .outline-btn{
+      border:1px solid rgba(255,255,255,0.4);
+      padding:16px 30px;
+      border-radius:16px;
+      color:white;
+    }
+
+    /* FORM */
+
+    .form-box{
+      background:white;
+      color:#111827;
+      padding:40px;
+      border-radius:30px;
+      box-shadow:0 20px 50px rgba(0,0,0,0.15);
+    }
+
+    .form-box h3{
+      font-size:32px;
+      font-weight:800;
+    }
+
+    .form-box p{
+      color:#6b7280;
+      margin-top:10px;
+    }
+
+    .form-group{
+      margin-top:20px;
+    }
+
+    input,select{
+      width:100%;
+      padding:16px;
+      border:1px solid #d1d5db;
+      border-radius:14px;
+      font-size:16px;
+    }
+
+    .submit-btn{
+      width:100%;
+      margin-top:20px;
+      border:none;
+      background:#2563eb;
+      color:white;
+      padding:16px;
+      border-radius:14px;
+      font-size:18px;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    /* COURSES */
+
+    .section{
+      padding:100px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:42px;
+      font-weight:800;
+    }
+
+    .section-title p{
+      color:#6b7280;
+      margin-top:15px;
+      font-size:18px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:white;
+      padding:35px;
+      border-radius:24px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.05);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+    }
+
+    .card-icon{
+      width:60px;
+      height:60px;
+      background:#dbeafe;
+      color:#2563eb;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:18px;
+      font-size:24px;
+      font-weight:700;
+    }
+
+    .card h3{
+      margin-top:25px;
+      font-size:28px;
+      font-weight:700;
+    }
+
+    .card p{
+      margin-top:15px;
+      color:#6b7280;
+      line-height:1.7;
+    }
+
+    /* COLLEGES */
+
+    .college-card{
+      overflow:hidden;
+      border-radius:24px;
+      background:white;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .college-img{
+      height:220px;
+      background:linear-gradient(135deg,#2563eb,#4338ca);
+    }
+
+    .college-content{
+      padding:30px;
+    }
+
+    .college-content h3{
+      font-size:28px;
+      font-weight:700;
+    }
+
+    .tag{
+      display:inline-block;
+      background:#dbeafe;
+      color:#2563eb;
+      padding:8px 14px;
+      border-radius:20px;
+      font-size:14px;
+      margin-top:15px;
+    }
+
+    /* WHY US */
+
+    .dark-section{
+      background:#0f172a;
+      color:white;
+    }
+
+    .dark-card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      padding:35px;
+      border-radius:24px;
+    }
+
+    .dark-card h3{
+      margin-top:20px;
+      font-size:24px;
+    }
+
+    /* CTA */
+
+    .cta{
+      background:linear-gradient(135deg,#2563eb,#4338ca);
+      color:white;
+      text-align:center;
+      padding:100px 20px;
+    }
+
+    .cta h2{
+      font-size:52px;
+      font-weight:800;
+    }
+
+    .cta p{
+      margin-top:20px;
+      color:#dbeafe;
+      font-size:18px;
+    }
+
+    .cta-buttons{
+      margin-top:35px;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#020617;
+      color:#94a3b8;
+      padding:70px 0;
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:40px;
+    }
+
+    footer h3, footer h4{
+      color:white;
+      margin-bottom:20px;
+    }
+
+    footer ul{
+      list-style:none;
+    }
+
+    footer ul li{
+      margin-bottom:10px;
+    }
+
+    .copyright{
+      border-top:1px solid rgba(255,255,255,0.08);
+      margin-top:50px;
+      padding-top:30px;
+      text-align:center;
+      font-size:14px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      .hero-wrapper{
+        grid-template-columns:1fr;
+      }
+
+      .hero h2{
+        font-size:42px;
+      }
+
+      nav{
+        display:none;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+    <div class="container navbar">
+
+      <div class="logo">
+        <h1>Career Maker Service</h1>
+        <p>Admissions • Counseling • Guidance</p>
+      </div>
+
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">Courses</a>
+        <a href="#">Colleges</a>
+        <a href="#">Contact</a>
+      </nav>
+
+      <a href="#" class="btn">Apply Now</a>
+
+    </div>
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="container hero-wrapper">
+
+      <div>
+
+        <span class="badge">
+          India’s Trusted Admission Consultancy
+        </span>
+
+        <h2>
+          Build Your <span>Future</span> With Top Colleges.
+        </h2>
+
+        <p>
+          Get direct admission guidance for B.Tech, MBA, MBBS,
+          BCA and more in top private colleges and universities across India.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#" class="yellow-btn">Get Free Counseling</a>
+          <a href="#" class="outline-btn">Explore Colleges</a>
+        </div>
+
+      </div>
+
+      <div class="form-box">
+
+        <h3>Quick Admission Enquiry</h3>
+        <p>Get a callback from our experts.</p>
+
+        <div class="form-group">
+          <input type="text" placeholder="Full Name">
+        </div>
+
+        <div class="form-group">
+          <input type="text" placeholder="Mobile Number">
+        </div>
+
+        <div class="form-group">
+          <select>
+            <option>Select Course</option>
+            <option>B.Tech</option>
+            <option>MBBS</option>
+            <option>MBA</option>
+            <option>BCA</option>
+          </select>
+        </div>
+
+        <button class="submit-btn">Submit Now</button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- COURSES -->
+
+  <section class="section">
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Popular Courses</h2>
+        <p>Explore high-demand professional programs.</p>
+      </div>
+
+      <div class="grid">
+
+        <div class="card">
+          <div class="card-icon">B</div>
+          <h3>B.Tech</h3>
+          <p>Engineering admissions in top private colleges across India.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">M</div>
+          <h3>MBBS</h3>
+          <p>Medical admissions through NEET guidance and counseling.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">M</div>
+          <h3>MBA</h3>
+          <p>Top MBA colleges with placements and scholarship support.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">B</div>
+          <h3>BCA / MCA</h3>
+          <p>Technology-focused programs with industry exposure.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- COLLEGES -->
+
+  <section class="section" style="background:#f8fafc;">
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Top Universities & Colleges</h2>
+        <p>Admissions in leading private institutions across India.</p>
+      </div>
+
+      <div class="grid">
+
+        <div class="college-card">
+          <div class="college-img"></div>
+          <div class="college-content">
+            <h3>DY Patil University</h3>
+            <span class="tag">Admissions Open</span>
+          </div>
+        </div>
+
+        <div class="college-card">
+          <div class="college-img"></div>
+          <div class="college-content">
+            <h3>Alliance University</h3>
+            <span class="tag">Scholarship Available</span>
+          </div>
+        </div>
+
+        <div class="college-card">
+          <div class="college-img"></div>
+          <div class="college-content">
+            <h3>KIIT University</h3>
+            <span class="tag">Apply Now</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- WHY US -->
+
+  <section class="section dark-section">
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Why Students Choose Us</h2>
+        <p>We support students at every step.</p>
+      </div>
+
+      <div class="grid">
+
+        <div class="dark-card">
+          <h3>Expert Career Counseling</h3>
+        </div>
+
+        <div class="dark-card">
+          <h3>100% Admission Assistance</h3>
+        </div>
+
+        <div class="dark-card">
+          <h3>Scholarship Guidance</h3>
+        </div>
+
+        <div class="dark-card">
+          <h3>Fast Documentation Support</h3>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CTA -->
+
+  <section class="cta">
+
+    <div class="container">
+
+      <h2>Start Your Admission Journey Today.</h2>
+
+      <p>
+        Connect with our expert counselors and get personalized college recommendations.
+      </p>
+
+      <div class="cta-buttons">
+        <a href="#" class="yellow-btn">Talk on WhatsApp</a>
+        <a href="#" class="outline-btn">Call Now</a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="container footer-grid">
+
+      <div>
+        <h3>Career Maker Service</h3>
+        <p>
+          Trusted education consultancy for admissions in top private colleges.
+        </p>
+      </div>
+
+      <div>
+        <h4>Courses</h4>
+        <ul>
+          <li>B.Tech</li>
+          <li>MBBS</li>
+          <li>MBA</li>
+          <li>BCA / MCA</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>States</h4>
+        <ul>
+          <li>Maharashtra</li>
+          <li>Karnataka</li>
+          <li>Odisha</li>
+          <li>Telangana</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>📞 +91 9529606321</li>
+          <li>📧 careermakerservicesranchi@gmail.com</li>
+          <li>📍 India</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="container copyright">
+      © 2026 Career Maker Service. All rights reserved.
+    </div>
+
+  </footer>
+
+</body>
+</html>
